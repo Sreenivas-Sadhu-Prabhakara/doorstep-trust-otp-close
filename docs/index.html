@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Doorstep trust card and OTP job close for home service visits &middot; Open MSME</title>
+<meta name="description" content="Free offline Android and iOS app for home-service firms in India and the Philippines: tell the customer who is coming, with the photo and ID number the firm holds, and close the job only on a code the customer alone was given. Append-only hash-chained register. No server, no network calls.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Doorstep trust card and OTP job close for home service visits">
+<meta property="og:description" content="The customer is told who is coming before the knock, and the visit closes only when a code the customer holds is submitted and the office verifies it. On-device, no server.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<script src="assets/theme-init.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="dot"></span>
+      <b>Open MSME</b>
+      <span class="tag">doorstep trust &amp; OTP close</span>
+    </a>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" data-themer type="button">Theme</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Field service &middot; India + Philippines</div>
+      <h1>Doorstep trust card and OTP job close for home service visits</h1>
+      <p class="lede">Before the knock, the customer gets a card: the name, photo and ID number of whoever the firm says they assigned, and a code for this one visit. The job closes only when the technician types in the code the customer reads out &mdash; and the office, not the technician's phone, is what decides whether it matched.</p>
+      <div class="who">
+        <span class="pill">Service firms doing home visits: AC, appliance, plumbing, pest control, internet, gas</span>
+        <span class="pill reg">On-device only</span>
+        <span class="pill reg">No account</span>
+        <span class="pill reg">No network calls</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="card">
+      <div class="prose">
+
+        <h2>Who this is really for</h2>
+        <p>A woman on her own, or somebody elderly, standing behind a closed door with a stranger on the other side of it. That is who reads the card this app writes. Everything below follows from that, including the parts where the honest answer is &ldquo;this app cannot do that&rdquo;.</p>
+
+        <h2>What the card proves &mdash; exactly</h2>
+        <p>The card shows <strong>what the service firm entered</strong>: the name, photo and ID number of the person they say they assigned to the visit.</p>
+        <p><strong>It does not prove that the person at the door is that person.</strong> This app runs no face check, no fingerprint check and no background check, and it has no way to reach the firm to ask. Nobody has been checked against any official record. The ID number is the firm's own staff number, not a government one.</p>
+        <p>So the card tells the customer to do the one check that actually works at a door: <em>compare the photo with the person in front of you, before you open it. If the face, the name or the ID number does not match, do not let them in. Ask them to wait outside and call the firm on the number you already have &mdash; not a number they give you.</em></p>
+        <p>A card with no photo attached says <strong>NO PHOTO ATTACHED</strong>, in those words, and tells the customer to treat it as a name and nothing more. A card with no photo must never look like a card with one.</p>
+        <p>This app never uses the words &ldquo;verified identity&rdquo;, &ldquo;identity assurance&rdquo; or &ldquo;verified technician&rdquo;, and a test sweeps every source file, this page and the README to keep it that way.</p>
+
+        <h2>Live location: use your phone, not this app</h2>
+        <p>Sharing your live location with a family member needs a server that keeps updating a map for the other person. This app has no server and makes no network calls at all, so <strong>it cannot do this, and it does not pretend to</strong>. A location shown by an app that cannot refresh it is worse than no location, because the person watching believes it is current.</p>
+        <p>Your phone already does this properly, and keeps doing it once the phone is in your pocket. The card tells the customer how, by the features' real names:</p>
+        <ul>
+          <li><strong>WhatsApp</strong>: open the chat, tap the attachment (+) button, tap Location, then Share live location, and pick how long for.</li>
+          <li><strong>Google Maps</strong> (Android and iPhone): tap your profile picture, tap Location sharing, then New share.</li>
+          <li><strong>iPhone, Find My</strong>: open Find My, tap People, tap Start Sharing Location.</li>
+          <li>Any phone: a call left connected to someone you trust needs no app at all.</li>
+        </ul>
+
+        <h2>The code, and why the technician cannot read it</h2>
+        <p>If the technician's app can see or regenerate the visit code, the close is theatre. So the architecture is built the other way round:</p>
+        <ol class="steps">
+          <li>The <strong>office</strong> device generates a six-digit code from the platform's cryptographic random source and keeps it in a store that sits <em>outside</em> the register.</li>
+          <li>The office sends the card, with the code, to the <strong>customer</strong>. The app never sends it &mdash; it writes the message and the firm sends it from their own phone.</li>
+          <li>The <strong>handout</strong> the technician's app imports carries the customer, the address and the time window. It carries <em>no code and nothing a code could be worked out from</em>: no hash, no commitment, no salt, no truncation.</li>
+          <li>At the door, the technician types in what the customer reads out. The phone <strong>records the attempt and nothing more</strong>. It cannot say whether it was right.</li>
+          <li>The close report goes back to the office, which compares each submitted code with the one it issued and records a matched or did-not-match verdict as its own event.</li>
+        </ol>
+        <p>That last step is the point. A technician's phone that could answer &ldquo;wrong code, try again&rdquo; would have to hold something to check against, and a six-digit code behind any local check is guessed in a fraction of a second by whoever holds the phone. There is nothing to hold, so there is nothing to guess from.</p>
+        <p>A device is the office <em>or</em> a technician, chosen on first run. That is not a display setting: in technician mode the app keeps no code store at all and never writes one, and changing the role erases everything on the device. <code>test/otp_secrecy_test.dart</code> runs the whole flow and then hunts the code, and seven hash and encoding forms of it, through every byte that ever reaches the technician side.</p>
+
+        <h2>What a matched code proves &mdash; exactly</h2>
+        <p><strong>It shows that somebody at the premises gave the technician the code at that time.</strong> It does not show that the work was done, that it was done well, or that the person who read out the code was the customer.</p>
+        <p>Three attempts are allowed per visit, each one recorded whether it turns out right or wrong. A malformed code is refused without using up an attempt. A correction can never change what was typed in or which attempt it was &mdash; otherwise the attempt limit would be a formality.</p>
+
+        <h2>Four endings, and only one of them is a finished job</h2>
+        <p>A failed or unverified close is not a completed job, and this app will not let one render as though it were. A visit is in exactly one of five states, each with its own label and its own sentence:</p>
+        <div class="featgrid">
+          <div class="feat"><h3>Not closed</h3><p>No code submitted and no close recorded.</p></div>
+          <div class="feat"><h3>Code submitted, NOT yet checked</h3><p>A technician typed in a code. The office has not compared it yet, so the visit is not closed.</p></div>
+          <div class="feat"><h3>Closed with a matched code</h3><p><strong>The only completed outcome.</strong> The office confirmed the code it issued was the one submitted.</p></div>
+          <div class="feat"><h3>Code did NOT match</h3><p>Every code submitted was checked and none was the issued one. Not a completed visit.</p></div>
+          <div class="feat"><h3>Closed WITHOUT a code</h3><p>The technician ended the visit with no code and recorded a reason. Nobody checked that reason. Not a completed visit.</p></div>
+        </div>
+        <p>Exactly one of the five answers yes to &ldquo;is this job done&rdquo;, there is deliberately no grouping that lumps the others in with it, and the three that need somebody to look at them are sorted to the top of the list. An unchecked submission outranks everything except a match: one of those codes may yet be the right one, so the visit is pending &mdash; never failed, never closed &mdash; until the office has looked.</p>
+
+        <h2>The register</h2>
+        <p>Visits, arrivals, submissions and closes go into an <strong>append-only</strong> register. There is no edit path and no delete path and no back-dating. A mistake is fixed by appending a correction that names the event it supersedes; both stay visible. Every total and every stage is replayed from the events, never stored as a status field somebody could set by hand.</p>
+        <p>Each event is sha256-hashed together with the hash of the event before it, so altering, dropping or reordering a stored event breaks the chain from that point on, and <em>Check the chain</em> names the event where it breaks. The canonical form carries a version tag, <code>doorstep-entry-v1</code>, so a later version can add a field without every chain already written verifying as broken.</p>
+        <p><strong>What the chain does not show:</strong> it shows only that the file has not been altered since it was written on this device. It does not show that an event was true when it was written, it does not stop a false event being written in the first place, and it is not a signature &mdash; there is no outside party holding a copy, so a register deleted and started again leaves no gap to find.</p>
+        <p>Recorded time (this device's clock when the event was written) and stated time (what somebody typed in as when it happened) are separate fields, labelled separately everywhere they appear. The device clock can itself be wrong or changed.</p>
+
+        <h2>Sensitive data stays on the device</h2>
+        <p>Technician photos and ID numbers, customer names, addresses and visit times are sensitive personal information. They live in one JSON file and a <code>photos/</code> folder in the app's own private directory, and nowhere else.</p>
+        <p>The app makes <strong>no network call of any kind</strong> &mdash; no account, no server, no sync, no analytics, no crash reporting, no font fetch. A test sweeps the source for HTTP clients, sockets and URL launchers, and the pubspec for any dependency that could reach a network.</p>
+        <p>Photo files are named after the sha256 of their own bytes, so no name and no ID number ever appears in a file name. Exported file names carry a date and nothing else. Nothing is encrypted, though: <strong>anyone who can unlock the device, or who restores its backup, can read all of it.</strong> That is stated in the app, not only here.</p>
+        <p>India's Digital Personal Data Protection Act, 2023 and the Philippines' Data Privacy Act of 2012 (Republic Act No. 10173) both govern personal data of this kind. This tool keeping data on one device does not by itself make any firm compliant with either, and this page makes no claim that it does.</p>
+
+        <h2>The files it writes</h2>
+        <p>Three things leave the office device and one comes back: the customer card (plain text), the assignment handout, the close report, and a text copy of the register. <strong>These are this tool's own working layouts, not a standard and not a form anyone prescribes.</strong> Only this app reads them. They live in one file, <code>lib/domain/assignment.dart</code>, and the app says the same thing on screen wherever one is produced.</p>
+
+        <h2>Build &amp; run</h2>
+        <p>Flutter 3.44 or newer with Dart 3.12. The repo ships source only &mdash; no platform folders and no build output &mdash; so scaffold the platforms you want:</p>
+<pre><code>git clone https://github.com/Sreenivas-Sadhu-Prabhakara/doorstep-trust-otp-close.git
+cd doorstep-trust-otp-close
+
+flutter pub get
+flutter create --platforms=android,ios .   # scaffold the platform folders
+flutter run                                # on a connected phone
+
+flutter test                               # 132 tests
+flutter analyze
+dart format --output=none --set-exit-if-changed .</code></pre>
+        <p>Install it twice: once on the office phone or tablet, once on each technician's phone. One device, one side.</p>
+
+        <h2>Proving it makes no outbound request</h2>
+        <p>Roboto is bundled under <code>fonts/</code> and <strong>registered as the family <code>Roboto</code></strong>: the web engine downloads its own copy from <code>fonts.gstatic.com</code> whenever no asset font by that exact name is registered, whatever font the theme asks for. Every UI string is ASCII for the same reason &mdash; the engine fetches a Noto fallback per character for glyphs it thinks are not covered, and one em dash is enough to trigger it. <code>test/ascii_strings_test.dart</code> guards both.</p>
+        <p>No web build is committed, so nothing ships pointing at a CanvasKit CDN. To check for yourself, scaffold a throwaway web target and serve a self-hosted build:</p>
+<pre><code>flutter create --platforms=web .                  # throwaway, git-ignored
+flutter build web --release --no-web-resources-cdn
+cd build/web &amp;&amp; python3 -m http.server 8000       # the network tab must stay empty</code></pre>
+        <p>That is exactly what was run before this release, in headless Chromium: <strong>zero external requests and zero console errors</strong>, for this page and for the app.</p>
+      </div>
+
+      <h2>Features</h2>
+      <div class="featgrid">
+        <div class="feat">
+          <h3>A card that is honest about itself</h3>
+          <p>Photo, name and the firm's ID number, with what it proves and what it does not in the same size type, at the top, not folded behind a link.</p>
+        </div>
+        <div class="feat">
+          <h3>A code the technician cannot read</h3>
+          <p>Issued by the office, held outside the register, absent from the handout. The technician submits; the office judges.</p>
+        </div>
+        <div class="feat">
+          <h3>Three attempts, all recorded</h3>
+          <p>Right or wrong, every submission is in the register. A malformed code costs no attempt. A correction cannot rewrite one.</p>
+        </div>
+        <div class="feat">
+          <h3>Append-only, hash-chained</h3>
+          <p>No edit, no delete, no back-dating. Check the chain names the event where it breaks, proven by a test that mutates a stored event.</p>
+        </div>
+        <div class="feat">
+          <h3>Five outcomes, one success</h3>
+          <p>An unverified or no-code close can never render as a completed visit, and the ones needing attention sort to the top.</p>
+        </div>
+        <div class="feat">
+          <h3>Prepared, never sent</h3>
+          <p>The app writes the card and a wa.me or sms link. You send it from your own phone, and only a person can mark it sent.</p>
+        </div>
+        <div class="feat">
+          <h3>Real live location, elsewhere</h3>
+          <p>No mock map. The card walks the customer through their own phone's live-location sharing, by its real name.</p>
+        </div>
+        <div class="feat">
+          <h3>Nothing leaves the device</h3>
+          <p>One JSON file and a photos folder. No account, no server, no analytics, and no network call of any kind.</p>
+        </div>
+      </div>
+
+      <div class="note">
+        <p><strong>What this tool does not do.</strong> It <strong>checks nobody</strong> &mdash; no face check, no fingerprint, no background check, no official record behind any name or number on a card. It <strong>shares no live location</strong>, and cannot without a server. It <strong>sends nothing</strong>: no SMS, no WhatsApp, no email, no network call at all. It <strong>syncs nothing</strong>: the office register and each technician register are separate files on separate devices, joined only by handouts and reports passed by hand, and two devices cannot see each other. It takes <strong>no backup</strong>: lose the device and the register goes with it.</p>
+        <p>A matched code does <strong>not prove any work was done</strong>, or done well. The chain does <strong>not stop a false entry</strong> being written; it only shows a file was not altered afterwards. A six-digit code gives a stranger roughly a one-in-a-million chance per try across three tries &mdash; that is not nothing, and it is not security either.</p>
+        <p>It is <strong>not a licence, a registration or a police verification</strong>, and using it does not make a firm compliant with anything. It is a way to tell a customer who is coming, and to record what happened at the door honestly enough that nobody can quietly claim a visit went well when it did not.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME &middot; open-source tool for MSMEs in India &amp; the Philippines &middot; MIT</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

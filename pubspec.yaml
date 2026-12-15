@@ -1,0 +1,43 @@
+name: doorstep
+description: "Doorstep trust and OTP close for home service visits: the customer is told who is coming before the knock, and the job closes only when a code the customer holds is submitted and the firm verifies it. On-device only."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Each of these does something the app cannot do itself; see the README.
+  crypto: ^3.0.6            # sha256 for the append-only chain
+  image_picker: ^1.2.0      # the camera, for the technician's photo
+  path_provider: ^2.1.5     # the app's own private folder for the register
+  share_plus: ^13.3.1       # hand a prepared message or a file to the user
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  # Bundled so the app never asks a font server for a glyph. Roboto ships with
+  # the Flutter SDK under the Apache 2.0 licence in fonts/LICENSE-Roboto.txt.
+  #
+  # The family MUST be called "Roboto": the web engine downloads its own copy of
+  # Roboto from fonts.gstatic.com whenever no asset font by that name is
+  # registered, whatever font the theme actually asks for. Renaming this family
+  # reintroduces an outbound request on the first frame. Proven by the browser
+  # check in the README, which asserts zero external requests.
+  fonts:
+    - family: Roboto
+      fonts:
+        - asset: fonts/Roboto-Regular.ttf
+        - asset: fonts/Roboto-Medium.ttf
+          weight: 500
+        - asset: fonts/Roboto-Bold.ttf
+          weight: 700
